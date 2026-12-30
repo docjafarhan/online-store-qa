@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Demo Gadget Store</title><style>
+body{font:16px system-ui;max-width:900px;margin:0 auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d9480f;padding-bottom:.6rem}
+header a{font-weight:700;color:#a63a0a}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+article{border:1px solid #ccc;border-radius:8px;padding:1rem}h2{font-size:1.1rem;margin:0}
+form.bar{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}td,th{padding:.5rem;text-align:left;border-bottom:1px solid #ccc}
+[role=status]{background:#fff1e6;padding:.6rem}dl{display:grid;grid-template-columns:8rem 1fr}</style></head><body>
+<header><a href="/">Demo Gadget Store</a><a href="/cart">Cart ({{ cart_count }})</a></header>
+{% for m in get_flashed_messages() %}<p role="status">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}<p><small>Fictional store for test practice. No real payments.</small></p></body></html>

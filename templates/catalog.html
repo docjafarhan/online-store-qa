@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Products</h1><form class="bar">
+<label>Search <input name="q" value="{{ q }}"></label>
+<label>Category <select name="category"><option value="">All</option>{% for c in categories %}<option {{ 'selected' if c == cat }}>{{ c }}</option>{% endfor %}</select></label>
+<label>Sort by <select name="sort"><option value="">Featured</option><option value="low" {{ 'selected' if sort == 'low' }}>Price: low to high</option><option value="high" {{ 'selected' if sort == 'high' }}>Price: high to low</option></select></label>
+<button>Apply</button></form><div class="grid">
+{% for p in items %}<article aria-label="{{ p.name }}"><h2>{{ p.name }}</h2><p data-testid="price">{{ p.price|usd }}</p>
+<form method="post" action="/cart/add/{{ p.id }}">{% if p.stock %}<button>Add to cart</button>{% else %}<button disabled>Out of stock</button>{% endif %}</form></article>
+{% else %}<p>No products found</p>{% endfor %}</div>{% endblock %}

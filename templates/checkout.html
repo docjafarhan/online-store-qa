@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Checkout</h1><p>Amount due: {{ c.total|usd }}</p><form method="post" novalidate>
+<label>Full name <input name="name"></label> <label>Email <input name="email"></label> <button>Place order</button></form>{% endblock %}

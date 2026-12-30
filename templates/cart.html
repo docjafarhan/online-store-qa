@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<h1>Your cart</h1>{% if not c.lines %}<p>Your cart is empty</p>{% else %}
+<table aria-label="Cart"><thead><tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead><tbody>
+{% for x in c.lines %}<tr><td>{{ x.name }}</td><td>{{ x.price|usd }}</td><td><form method="post" action="/cart/update/{{ x.id }}">
+<input type="number" min="0" name="qty" value="{{ x.qty }}" aria-label="Quantity"><button>Update</button></form></td><td>{{ x.total|usd }}</td></tr>{% endfor %}</tbody></table>
+<form class="bar" method="post" action="/cart/coupon"><label>Coupon <input name="code"></label><button>Apply coupon</button></form>
+<dl>{% for k in ["subtotal", "discount", "shipping", "tax", "total"] %}<dt>{{ k|capitalize }}</dt><dd data-testid="{{ k }}">{{ c[k]|usd }}</dd>{% endfor %}</dl>
+<a href="/checkout">Go to checkout</a>{% endif %}{% endblock %}
